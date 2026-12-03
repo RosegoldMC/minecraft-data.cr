@@ -1,0 +1,1198 @@
+{
+  "_comment": "Runtime values extracted from the official 26.4-pre-3 server jar (SHA-1 c19f7697bf750d90313bac9abf9cfd3a7f2bf4b1), checked against vanilla reports/registries.json and reports/blocks.json. Collision shapes use EmptyBlockGetter at BlockPos.ZERO with CollisionContext.empty(); entries override new or differing carried values, including pre-existing carry inaccuracies.",
+  "blocks": {
+    "snow_bricks": {
+      "hardness": 0.6,
+      "requiresCorrectToolForDrops": true
+    },
+    "snow_brick_slab": {
+      "hardness": 0.6,
+      "requiresCorrectToolForDrops": true
+    },
+    "snow_brick_stairs": {
+      "hardness": 0.6,
+      "requiresCorrectToolForDrops": true
+    },
+    "snow_brick_wall": {
+      "hardness": 0.6,
+      "requiresCorrectToolForDrops": true
+    },
+    "command_block": {
+      "hardness": -1.0,
+      "requiresCorrectToolForDrops": true
+    },
+    "packed_ice_bricks": {
+      "hardness": 0.5,
+      "requiresCorrectToolForDrops": true
+    },
+    "packed_ice_brick_slab": {
+      "hardness": 0.5,
+      "requiresCorrectToolForDrops": true
+    },
+    "packed_ice_brick_stairs": {
+      "hardness": 0.5,
+      "requiresCorrectToolForDrops": true
+    },
+    "packed_ice_brick_wall": {
+      "hardness": 0.5,
+      "requiresCorrectToolForDrops": true
+    },
+    "chiseled_packed_ice": {
+      "hardness": 0.5,
+      "requiresCorrectToolForDrops": true
+    },
+    "repeating_command_block": {
+      "hardness": -1.0,
+      "requiresCorrectToolForDrops": true
+    },
+    "chain_command_block": {
+      "hardness": -1.0,
+      "requiresCorrectToolForDrops": true
+    },
+    "brittle_ice": {
+      "hardness": 0.5,
+      "requiresCorrectToolForDrops": false
+    },
+    "structure_block": {
+      "hardness": -1.0,
+      "requiresCorrectToolForDrops": true
+    },
+    "jigsaw": {
+      "hardness": -1.0,
+      "requiresCorrectToolForDrops": true
+    },
+    "ice_crystal": {
+      "hardness": 1.5,
+      "requiresCorrectToolForDrops": false
+    },
+    "calcite_pillar": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "calcite_slab": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "calcite_stairs": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "calcite_wall": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite_slab": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite_stairs": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite_wall": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite_bricks": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite_brick_slab": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite_brick_stairs": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "polished_calcite_brick_wall": {
+      "hardness": 0.75,
+      "requiresCorrectToolForDrops": true
+    },
+    "chiseled_soulshale": {
+      "hardness": 2.0,
+      "requiresCorrectToolForDrops": false
+    },
+    "icicle": {
+      "hardness": 0.5,
+      "requiresCorrectToolForDrops": false
+    }
+  },
+  "collisionArchetype": {
+    "snow_bricks": "stone",
+    "snow_brick_slab": "oak_slab",
+    "snow_brick_stairs": "oak_stairs",
+    "snow_brick_wall": "cobblestone_wall",
+    "packed_ice_bricks": "stone",
+    "packed_ice_brick_slab": "oak_slab",
+    "packed_ice_brick_stairs": "oak_stairs",
+    "packed_ice_brick_wall": "cobblestone_wall",
+    "chiseled_packed_ice": "stone",
+    "brittle_ice": "stone",
+    "calcite_pillar": "stone",
+    "calcite_slab": "oak_slab",
+    "calcite_stairs": "oak_stairs",
+    "calcite_wall": "cobblestone_wall",
+    "polished_calcite": "stone",
+    "polished_calcite_slab": "oak_slab",
+    "polished_calcite_stairs": "oak_stairs",
+    "polished_calcite_wall": "cobblestone_wall",
+    "polished_calcite_bricks": "stone",
+    "polished_calcite_brick_slab": "oak_slab",
+    "polished_calcite_brick_stairs": "oak_stairs",
+    "polished_calcite_brick_wall": "cobblestone_wall",
+    "chiseled_soulshale": "stone"
+  },
+  "collisionShapes": {
+    "straw_bed": [
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.0,
+          0.25,
+          0.0,
+          1.0,
+          0.3125,
+          0.5
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.0,
+          0.25,
+          0.0,
+          1.0,
+          0.3125,
+          0.5
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.0,
+          0.25,
+          0.5,
+          1.0,
+          0.3125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.0,
+          0.25,
+          0.5,
+          1.0,
+          0.3125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.0,
+          0.25,
+          0.0,
+          0.5,
+          0.3125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.0,
+          0.25,
+          0.0,
+          0.5,
+          0.3125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.5,
+          0.25,
+          0.0,
+          1.0,
+          0.3125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ],
+        [
+          0.5,
+          0.25,
+          0.0,
+          1.0,
+          0.3125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0
+        ]
+      ]
+    ],
+    "shelf_mushroom": [
+      [
+        [
+          0.3125,
+          0.5,
+          0.75,
+          0.6875,
+          0.6875,
+          1.0
+        ],
+        [
+          0.1875,
+          0.5625,
+          0.5625,
+          0.3125,
+          0.6875,
+          1.0
+        ],
+        [
+          0.3125,
+          0.5625,
+          0.5625,
+          0.8125,
+          0.6875,
+          0.75
+        ],
+        [
+          0.6875,
+          0.5625,
+          0.75,
+          0.8125,
+          0.6875,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.5,
+          0.0,
+          0.6875,
+          0.6875,
+          0.25
+        ],
+        [
+          0.1875,
+          0.5625,
+          0.0,
+          0.3125,
+          0.6875,
+          0.4375
+        ],
+        [
+          0.3125,
+          0.5625,
+          0.25,
+          0.8125,
+          0.6875,
+          0.4375
+        ],
+        [
+          0.6875,
+          0.5625,
+          0.0,
+          0.8125,
+          0.6875,
+          0.25
+        ]
+      ],
+      [
+        [
+          0.75,
+          0.5,
+          0.3125,
+          1.0,
+          0.6875,
+          0.6875
+        ],
+        [
+          0.5625,
+          0.5625,
+          0.1875,
+          0.75,
+          0.6875,
+          0.8125
+        ],
+        [
+          0.75,
+          0.5625,
+          0.1875,
+          1.0,
+          0.6875,
+          0.3125
+        ],
+        [
+          0.75,
+          0.5625,
+          0.6875,
+          1.0,
+          0.6875,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.5,
+          0.3125,
+          0.25,
+          0.6875,
+          0.6875
+        ],
+        [
+          0.0,
+          0.5625,
+          0.1875,
+          0.4375,
+          0.6875,
+          0.3125
+        ],
+        [
+          0.0,
+          0.5625,
+          0.6875,
+          0.4375,
+          0.6875,
+          0.8125
+        ],
+        [
+          0.25,
+          0.5625,
+          0.3125,
+          0.4375,
+          0.6875,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.375,
+          0.625,
+          0.75,
+          0.6875,
+          1.0
+        ],
+        [
+          0.0625,
+          0.5,
+          0.375,
+          0.25,
+          0.6875,
+          1.0
+        ],
+        [
+          0.25,
+          0.5,
+          0.375,
+          0.9375,
+          0.6875,
+          0.625
+        ],
+        [
+          0.75,
+          0.5,
+          0.625,
+          0.9375,
+          0.6875,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.375,
+          0.0,
+          0.75,
+          0.6875,
+          0.375
+        ],
+        [
+          0.0625,
+          0.5,
+          0.0,
+          0.25,
+          0.6875,
+          0.625
+        ],
+        [
+          0.25,
+          0.5,
+          0.375,
+          0.9375,
+          0.6875,
+          0.625
+        ],
+        [
+          0.75,
+          0.5,
+          0.0,
+          0.9375,
+          0.6875,
+          0.375
+        ]
+      ],
+      [
+        [
+          0.625,
+          0.375,
+          0.25,
+          1.0,
+          0.6875,
+          0.75
+        ],
+        [
+          0.375,
+          0.5,
+          0.0625,
+          0.625,
+          0.6875,
+          0.9375
+        ],
+        [
+          0.625,
+          0.5,
+          0.0625,
+          1.0,
+          0.6875,
+          0.25
+        ],
+        [
+          0.625,
+          0.5,
+          0.75,
+          1.0,
+          0.6875,
+          0.9375
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.375,
+          0.25,
+          0.375,
+          0.6875,
+          0.75
+        ],
+        [
+          0.0,
+          0.5,
+          0.0625,
+          0.625,
+          0.6875,
+          0.25
+        ],
+        [
+          0.0,
+          0.5,
+          0.75,
+          0.625,
+          0.6875,
+          0.9375
+        ],
+        [
+          0.375,
+          0.5,
+          0.25,
+          0.625,
+          0.6875,
+          0.75
+        ]
+      ]
+    ],
+    "ice_crystal": [
+      [
+        [
+          0.1875,
+          0.1875,
+          0.5625,
+          0.8125,
+          0.8125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.1875,
+          0.5625,
+          0.8125,
+          0.8125,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.1875,
+          0.1875,
+          0.4375,
+          0.8125,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.1875,
+          0.1875,
+          0.4375,
+          0.8125,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.1875,
+          0.0,
+          0.8125,
+          0.8125,
+          0.4375
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.1875,
+          0.0,
+          0.8125,
+          0.8125,
+          0.4375
+        ]
+      ],
+      [
+        [
+          0.5625,
+          0.1875,
+          0.1875,
+          1.0,
+          0.8125,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.5625,
+          0.1875,
+          0.1875,
+          1.0,
+          0.8125,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          0.4375,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          0.4375,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.5625,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.5625,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ]
+    ],
+    "icicle": [
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          0.6875,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          0.6875,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.3125,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.3125,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          0.6875,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.0,
+          0.3125,
+          0.6875,
+          0.6875,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.3125,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.3125,
+          0.3125,
+          0.3125,
+          0.6875,
+          1.0,
+          0.6875
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          1.0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ],
+      [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          1.0,
+          0.875
+        ]
+      ]
+    ]
+  },
+  "entities": {
+    "bee": {
+      "width": 0.55,
+      "height": 0.5
+    },
+    "frostbite": {
+      "width": 0.6,
+      "height": 1.95,
+      "type": "hostile",
+      "category": "Hostile mobs"
+    },
+    "ice_ball": {
+      "width": 0.25,
+      "height": 0.25,
+      "type": "projectile",
+      "category": "Projectiles"
+    },
+    "rabbit": {
+      "width": 0.49,
+      "height": 0.6
+    }
+  }
+}

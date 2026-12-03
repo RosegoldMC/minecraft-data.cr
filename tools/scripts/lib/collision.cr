@@ -13,9 +13,7 @@ def build_collision_shapes(blocks : Array(Hash(String, JV)), carry_shapes : JSON
 
   blocks.each do |block|
     name = block["name"].as(String)
-    if carry_block_map.has_key?(name)
-      out_blocks[name] = carry_block_map[name]
-    elsif shapes = custom_shapes[name]?
+    if shapes = custom_shapes[name]?
       state_shapes = shapes.as_a
       state_count = block["maxStateId"].as(Int32) - block["minStateId"].as(Int32) + 1
       raise "#{name}: #{state_shapes.size} custom collision shapes != #{state_count} states" if state_shapes.size != state_count
@@ -37,6 +35,8 @@ def build_collision_shapes(blocks : Array(Hash(String, JV)), carry_shapes : JSON
       src = archetypes[name].as_s
       raise "archetype source '#{src}' for '#{name}' not found in carry shapes" unless carry_block_map.has_key?(src)
       out_blocks[name] = carry_block_map[src]
+    elsif carry_block_map.has_key?(name)
+      out_blocks[name] = carry_block_map[name]
     else
       raise "no collision shape for new block '#{name}': add to deltas.collisionArchetype"
     end

@@ -36,7 +36,8 @@ Minecraft::Data::BlockOutlines.from_json(Minecraft::Data.read_asset("26.3/blockO
 
 Both macros take string literals (or macro-time string expressions), so only the
 versions you reference are embedded into your binary. Shipped versions:
-`Minecraft::Data::SHIPPED_VERSIONS` = 1.21.8, 1.21.9, 1.21.11, 26.1, 26.2, 26.3.
+`Minecraft::Data::SHIPPED_VERSIONS` = 1.21.8, 1.21.9, 1.21.11, 26.1, 26.2, 26.3,
+26.4-pre-3. The last entry is the exact prerelease, not final 26.4.
 
 ## Data schema
 
@@ -55,7 +56,9 @@ One directory per version under `data/<version>/`:
 | `particles.json` | `{schema:1, particles:[{id,name,codec}], position_sources:[{id,name,codec}]}` | `Minecraft::Data::ParticleRegistry` |
 
 `states[].type` is lowercase `"bool"|"enum"|"int"` (Crystal's enum parse is
-case-insensitive). `material` is a PrismarineJS-synthesized field, not a Mojang field —
+case-insensitive). Integer `values`, when present, give the actual values in state-ID
+order, for example `"1"` through `"8"` for snow layers. Older integer records without
+`values` use zero-based indices. `material` is a PrismarineJS-synthesized field, not a Mojang field —
 see "Material synthesis" below.
 
 Data files are stored in `tools/scripts/json_writer.cr`'s canonical
@@ -117,23 +120,31 @@ registry is missing or differs, rather than carrying forward a stale mapping.
 **Runtime values not in `--reports`** — `hardness` (`block.defaultDestroyTime`),
 collision shapes (`BlockState.getCollisionShape`), and entity `width`/`height`
 (`EntityType.sized`) — are carried forward from the previous version by block/entity
-**NAME** (state IDs shift between versions, names don't). Blocks/entities **new** in the
-version are declared in `tools/deltas/<version>.json`, with values verified against the
-decompiled Mojmap source (github.com/extremeheat/extracted_minecraft_data). For 26.2
-that delta is exactly the 28 cinnabar/sulfur blocks (all hardness 1.5, shapes = existing
-archetypes) + the `sulfur_cube` entity; every other block/entity is identical to 26.1
-by name.
+**NAME** (state IDs shift between versions). Put new or changed values in
+`tools/deltas/<version>.json`, verified against vanilla source or runtime data. Explicit
+hardness, correct-tool, collision and dimension deltas take precedence over carried
+values. Use a fresh extraction directory per version: `extract.sh <version> <work_dir>`
+can reuse jars already in that directory. `just all 26.4-pre-3` needs Java 25 and selects
+26.3 for carry data and `data/26.2/entities.json` for classifications missing from
+26.3. No `work/entity-classify.json` is needed. When calling the transform script
+directly for this version, pass `--carry data/26.3` and
+`--entity-classify data/26.2/entities.json` from the repository root.
 
 `deltas/<version>.json` fields:
 
 - `blocks.<name>.hardness` — from `Blocks.java` `strength(destroy, blast)` (first arg).
 - `blocks.<name>.requiresCorrectToolForDrops` — whether `harvestTools` is emitted.
+  An empty map means the requirement exists but no item meets it.
 - `collisionArchetype.<name>` — an existing block with identical state structure whose
   collision shape this block reuses (e.g. `cinnabar_slab -> stone_slab`,
   `sulfur_spike -> pointed_dripstone`).
 - `collisionShapes.<name>` — source-derived collision boxes for each state, used when
   no existing block has the same geometry (for example, 26.3's shelf mushroom).
-- `entities.<name>` — `{width, height, type, category}` for new entities.
+- `entities.<name>` — overrides for `width`, `height`, `type` or `category`;
+  new entities need both dimensions. Dimensions come from the delta or carry data.
+  For `type` and `category`, each field comes from the delta, `--entity-classify`,
+  or carry data, in that order. A delta can override one field without clearing
+  the other.
 
 ### Fabric route (preferred when upstream mappings exist)
 
