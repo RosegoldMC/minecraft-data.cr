@@ -52,7 +52,7 @@ class Minecraft::Data
         prop_combos = Indexable.cartesian_product block.states.map { |prop|
           case prop.type
           when BlockPropertyType::ENUM; prop.values.not_nil! # ameba:disable Lint/NotNil
-          when BlockPropertyType::INT ; (0...prop.num_values)
+          when BlockPropertyType::INT ; prop.values || (0...prop.num_values).map(&.to_s)
           when BlockPropertyType::BOOL; ["true", "false"] # weird order but that's how it is
           else
             raise "Invalid block property type #{prop.type} in #{block.id_str}.#{prop.name}"

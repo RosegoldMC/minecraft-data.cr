@@ -13,10 +13,18 @@ transform version:
     #!/usr/bin/env bash
     set -euo pipefail
     cd "{{ justfile_directory() }}"
-    carry=$(ls ../data | sort -V | awk -v v="{{ version }}" '$0 == v {exit} {prev = $0} END {print prev}')
-    [ -n "$carry" ] || { echo "no previous version in data/ to --carry from"; exit 1; }
     classify_args=()
-    [ -f work/entity-classify.json ] && classify_args=(--entity-classify work/entity-classify.json)
+    case "{{ version }}" in
+      26.4-pre-3)
+        carry=26.3
+        classify_args=(--entity-classify ../data/26.2/entities.json)
+        ;;
+      *)
+        carry=$(ls ../data | sort -V | awk -v v="{{ version }}" '$0 == v {exit} {prev = $0} END {print prev}')
+        [ -f work/entity-classify.json ] && classify_args=(--entity-classify work/entity-classify.json)
+        ;;
+    esac
+    [ -n "$carry" ] || { echo "no previous version in data/ to --carry from"; exit 1; }
     echo ">> carry: data/$carry"
     crystal run scripts/transform.cr -- \
       --work work/ \

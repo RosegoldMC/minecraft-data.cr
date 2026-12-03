@@ -94,7 +94,7 @@ tool = collect_tool_materials(components_dir, item_ids)
 ordered = build_material_predicates(block_tags, tool.tool_tag_order)
 
 classify = {} of String => JSON::Any
-if classify_path && File.exists?(classify_path)
+if classify_path
   load_json(classify_path).as_a.each { |e| classify[e["name"].as_s] = e }
 end
 

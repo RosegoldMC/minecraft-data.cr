@@ -20,8 +20,8 @@ def build_blocks(blocks_report : JSON::Any, tags : Tags, ordered : Array(Tuple(S
 
     states = [] of JV
     if props = bdef["properties"]?.try(&.as_h)
-      props.each do |pname, pvals_any|
-        pvals = pvals_any.as_a.map(&.as_s)
+      props.keys.sort.each do |pname|
+        pvals = props[pname].as_a.map(&.as_s)
         t, nv = proptype(pvals)
         st = {} of String => JV
         st["name"] = pname
@@ -36,16 +36,14 @@ def build_blocks(blocks_report : JSON::Any, tags : Tags, ordered : Array(Tuple(S
 
     carried = carry_by_name[name]?
     delta = delta_blocks.try(&.[name]?)
-    hardness : JV = if carried
-      carried["hardness"]? || -1.0
-    elsif delta
-      delta["hardness"]? || -1.0
-    else
-      -1.0
-    end
+    hardness : JV = delta.try(&.["hardness"]?) || carried.try(&.["hardness"]?) ||
+      raise "no hardness for block '#{name}': add to deltas.blocks"
 
-    requires_tool = (carried && carried["harvestTools"]?) ||
-                    (delta && (delta["requiresCorrectToolForDrops"]?.try(&.as_bool?) || false))
+    requires_tool = if override = delta.try(&.["requiresCorrectToolForDrops"]?)
+                      override.as_bool
+                    else
+                      !!carried.try(&.["harvestTools"]?)
+                    end
     harvest = requires_tool ? compute_harvest_tools(name, tags, tool_rules, item_ids) : nil
 
     entry = {} of String => JV
@@ -55,7 +53,7 @@ def build_blocks(blocks_report : JSON::Any, tags : Tags, ordered : Array(Tuple(S
     entry["minStateId"] = state_ids.min
     entry["maxStateId"] = state_ids.max
     entry["states"] = states
-    if harvest && !harvest.empty?
+    if harvest
       hh = {} of String => JV
       harvest.each { |k, v| hh[k] = v }
       entry["harvestTools"] = hh

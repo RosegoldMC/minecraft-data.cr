@@ -50,7 +50,7 @@ end
 validate_registry_entries(
   particle_registry.particles,
   "particles",
-  Set{"simple", "block_state", "color", "dust", "dust_color_transition", "sculk_charge", "item_stack", "vibration", "trail", "shriek", "power", "spell", "geyser", "geyser_base"},
+  Set{"simple", "block_state", "color", "dust", "dust_color_transition", "sculk_charge", "item_stack", "vibration", "trail", "shriek", "power", "spell", "geyser", "geyser_base", "bubble_column_up", "water_current_down"},
 )
 validate_registry_entries(
   particle_registry.position_sources,
