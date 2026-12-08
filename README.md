@@ -15,29 +15,28 @@ with a slim, self-generated schema.
 dependencies:
   minecraft-data:
     github: rosegoldmc/minecraft-data.cr
-    version: ~> 0.1.0
+    version: ~> 0.3.0
 ```
 
 ```crystal
 require "minecraft-data"
 
 # Embed one version's data at compile time and parse + derive it:
-data = Minecraft::Data.load("26.3")
+data = Minecraft::Data.load("26.4")
 data.blocks                       # Array(Minecraft::Data::Block)
 data.block_state_names[8]         # "grass_block[snowy=false]"
 data.block_state_collision_shapes # per state: Array of {min_x,min_y,min_z,max_x,max_y,max_z}
 data.air_states                   # Set(UInt16)
 
 # Or embed individual files separately:
-Array(Minecraft::Data::EntityMetadata).from_json(Minecraft::Data.read_asset("26.3/entities.json"))
-Hash(String, String).from_json(Minecraft::Data.read_asset("26.3/language.json"))
-Minecraft::Data::BlockOutlines.from_json(Minecraft::Data.read_asset("26.3/blockOutlines.json"))
+Array(Minecraft::Data::EntityMetadata).from_json(Minecraft::Data.read_asset("26.4/entities.json"))
+Hash(String, String).from_json(Minecraft::Data.read_asset("26.4/language.json"))
+Minecraft::Data::BlockOutlines.from_json(Minecraft::Data.read_asset("26.4/blockOutlines.json"))
 ```
 
 Both macros take string literals (or macro-time string expressions), so only the
 versions you reference are embedded into your binary. Shipped versions:
-`Minecraft::Data::SHIPPED_VERSIONS` = 1.21.8, 1.21.9, 1.21.11, 26.1, 26.2, 26.3,
-26.4-pre-3. The last entry is the exact prerelease, not final 26.4.
+`Minecraft::Data::SHIPPED_VERSIONS` = 1.21.8, 1.21.9, 1.21.11, 26.1, 26.2, 26.3, 26.4.
 
 ## Data schema
 
@@ -69,31 +68,45 @@ per record.
 
 ## Generating a new version
 
-From `tools/` (needs `just`, `crystal`, `curl`, `git`, `jq`, `unzip`, and Java matching the
-MC version — 26.3 needs Java 25):
+From `tools/` (needs `just`, `crystal`, `curl`, `git`, `jq`, `unzip`, `sha1sum` or
+`shasum`, and Java matching the MC version, 26.4 needs Java 25):
 
 ```
-just all 26.3
+just all 26.4
 ```
 
 which chains three stages:
 
-1. `just extract 26.3` — `scripts/extract.sh` downloads server+client jars from
-   Mojang's piston meta, runs vanilla `--reports`, and pulls block/item tags,
-   enchantments, `en_us.json`, and the Mojang-mapped particle registrations into `tools/work/`.
-2. `just transform 26.3` — `scripts/transform.cr` turns `--reports` + jar tags into
+1. `just extract 26.4` — `scripts/extract.sh` downloads server+client jars from
+   Mojang's piston meta (checking their SHA-1s), runs vanilla `--reports`, and pulls block/item tags,
+   enchantments, `en_us.json`, and the Mojang-mapped particle registrations into `tools/work/26.4/`.
+2. `just transform 26.4` — `scripts/transform.cr` turns `--reports` + jar tags into
    the slim schema. `--carry` (auto-resolved: the previous version in `data/`) supplies
-   runtime values not present in `--reports`; `tools/deltas/26.3.json` hand-curates
-   blocks/entities new in this version. Writes `data/26.3/`.
-3. `just validate 26.3` — `scripts/validate.cr` parses the output through this shard's
+   runtime values not present in `--reports`; `tools/deltas/26.4.json` hand-curates
+   blocks/entities new in this version. Writes `data/26.4/`.
+3. `just validate 26.4` — `scripts/validate.cr` parses the output through this shard's
    actual models, checks particle registry IDs/codecs, and runs `Minecraft::Data`'s derivations. A green run means the data
    is structurally consumable.
+
+Particle registrations come from the `client<version>` branch of
+extremeheat/extracted_minecraft_data, which can lag a release. If it's missing,
+extraction stops and names the newest available branch for that version, such as
+`26.4-rc-2`. Rerun with `DECOMPILED_FROM=26.4-rc-2 just extract 26.4`; extraction
+downloads that version's client jar and uses its branch only if the
+`ParticleTypes` and `PositionSourceType` classes are byte-identical in both jars.
+
+To ship a version, also add it to `SHIPPED_VERSIONS` in `src/minecraft-data.cr`, to
+`SOURCES` in `tools/block-outlines/generate.py` (server jar SHA-1 from the version
+JSON), generate its outlines, and update the version list above. CI validates every
+directory in `data/`. A release replaces its prerelease: generate the release first,
+so it can carry from the prerelease, then delete `data/<prerelease>/`,
+`tools/deltas/<prerelease>.json` and the prerelease's `SOURCES` entry.
 
 ### Block outlines
 
 Block outlines come from vanilla `getShape` and are generated separately from
 `just all`. Once `blocks.json` and `items.json` are in place, run
-`just outlines /path/to/scratch 26.3` from `tools/`. See
+`just outlines /path/to/scratch 26.4` from `tools/`. See
 [tools/block-outlines](tools/block-outlines/README.md) for prerequisites and checks.
 
 ### What each input gives
@@ -123,12 +136,15 @@ collision shapes (`BlockState.getCollisionShape`), and entity `width`/`height`
 **NAME** (state IDs shift between versions). Put new or changed values in
 `tools/deltas/<version>.json`, verified against vanilla source or runtime data. Explicit
 hardness, correct-tool, collision and dimension deltas take precedence over carried
-values. Use a fresh extraction directory per version: `extract.sh <version> <work_dir>`
-can reuse jars already in that directory. `just all 26.4-pre-3` needs Java 25 and selects
-26.3 for carry data and `data/26.2/entities.json` for classifications missing from
-26.3. No `work/entity-classify.json` is needed. When calling the transform script
-directly for this version, pass `--carry data/26.3` and
-`--entity-classify data/26.2/entities.json` from the repository root.
+values. The recipes keep extraction files in `tools/work/<version>/`, so each version
+has its own cached jars. When calling `extract.sh <version> <work_dir>` directly, use
+a separate directory per version. It reuses cached jars and stops if their SHA-1s don't match.
+
+The carry version is the one just before the target in `data/`, with a prerelease
+ordered before its release (`26.4-pre-3` < `26.4` < `26.5`). Entity `type` and
+`category` come from `tools/work/<version>/entity-classify.json` when it exists. Otherwise they come
+from the newest earlier `entities.json` in which every entity has both, because some
+versions (26.1, 26.3) ship without them.
 
 `deltas/<version>.json` fields:
 
@@ -178,8 +194,8 @@ for f in items blocks materials enchantments blockCollisionShapes entities langu
 done
 crystal run tools/scripts/particles.cr -- \
   data/1.21.9/particles.json \
-  tools/work/decompiled/client/net/minecraft/core/particles/ParticleTypes.java \
-  tools/work/decompiled/client/net/minecraft/world/level/gameevent/PositionSourceType.java
+  tools/work/1.21.9/decompiled/client/net/minecraft/core/particles/ParticleTypes.java \
+  tools/work/1.21.9/decompiled/client/net/minecraft/world/level/gameevent/PositionSourceType.java
 crystal run tools/scripts/validate.cr -- 1.21.9
 ```
 

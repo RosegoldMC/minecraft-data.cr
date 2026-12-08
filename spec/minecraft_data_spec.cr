@@ -1,18 +1,23 @@
 require "spec"
 require "../src/minecraft-data"
 
-LATEST              = Minecraft::Data.load("26.4-pre-3")
+LATEST              = Minecraft::Data.load("26.4")
 PARTICLE_REGISTRIES = {
-  "1.21.8"     => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.8/particles.json")),
-  "1.21.9"     => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.9/particles.json")),
-  "1.21.11"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.11/particles.json")),
-  "26.1"       => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.1/particles.json")),
-  "26.2"       => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.2/particles.json")),
-  "26.3"       => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.3/particles.json")),
-  "26.4-pre-3" => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.4-pre-3/particles.json")),
+  "1.21.8"  => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.8/particles.json")),
+  "1.21.9"  => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.9/particles.json")),
+  "1.21.11" => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.11/particles.json")),
+  "26.1"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.1/particles.json")),
+  "26.2"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.2/particles.json")),
+  "26.3"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.3/particles.json")),
+  "26.4"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.4/particles.json")),
 }
 
 describe Minecraft::Data do
+  it "lists every data directory in SHIPPED_VERSIONS" do
+    shipped = Dir.glob(File.join(__DIR__, "../data/*/")).map { |dir| File.basename(dir) }
+    Minecraft::Data::SHIPPED_VERSIONS.sort.should eq(shipped.sort)
+  end
+
   it "parses all registries of the latest shipped version" do
     LATEST.items.size.should be > 0
     LATEST.blocks.size.should be > 0
@@ -55,7 +60,7 @@ describe Minecraft::Data do
     LATEST.block_state_names[slab.min_state_id].should eq("oak_slab[type=top, waterlogged=true]")
   end
 
-  it "names the prerelease's chest states in vanilla ID order" do
+  it "names 26.4's chest states in vanilla ID order" do
     LATEST.block_state_names[5543].should eq("chest[facing=north, type=single, waterlogged=true]")
     LATEST.block_state_names[5549].should eq("chest[facing=south, type=single, waterlogged=true]")
   end
@@ -91,9 +96,9 @@ describe Minecraft::Data do
     PARTICLE_REGISTRIES["26.2"].particles.find(&.name.==("minecraft:geyser_base")).not_nil!.codec.should eq("geyser_base")
   end
 
-  it "records the prerelease float particle payloads without changing earlier codecs" do
+  it "records 26.4's float particle payloads without changing earlier codecs" do
     previous = PARTICLE_REGISTRIES["26.3"].particles
-    current = PARTICLE_REGISTRIES["26.4-pre-3"].particles
+    current = PARTICLE_REGISTRIES["26.4"].particles
     previous.find!(&.name.==("minecraft:current_down")).codec.should eq("simple")
     previous.find!(&.name.==("minecraft:bubble_column_up")).codec.should eq("simple")
     current[83].name.should eq("minecraft:current_down")

@@ -30,8 +30,9 @@ jobs:
 
       - name: Validate all shipped versions
         run: |
-          for v in 1.21.8 1.21.9 1.21.11 26.1 26.2 26.3 26.4-pre-3; do
-            crystal run tools/scripts/validate.cr -- "$v"
+          crystal build tools/scripts/validate.cr -o /tmp/validate
+          for dir in data/*/; do
+            /tmp/validate "$(basename "$dir")"
           done
 
       - name: Data files are in canonical form
