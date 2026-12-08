@@ -2,15 +2,18 @@
 #
 # Run via the justfile (`just transform 26.3`) or directly:
 #   crystal run tools/scripts/transform.cr -- \
-#     --work tools/work/ --carry data/26.2 --deltas tools/deltas/26.3.json \
-#     --particle-types tools/work/decompiled/client/net/minecraft/core/particles/ParticleTypes.java \
-#     --position-source-types tools/work/decompiled/client/net/minecraft/world/level/gameevent/PositionSourceType.java \
-#     --entity-classify <verbose entities.json> --out data/26.3
+#     --work tools/work/26.3/ --carry data/26.2 --deltas tools/deltas/26.3.json \
+#     --particle-types tools/work/26.3/decompiled/client/net/minecraft/core/particles/ParticleTypes.java \
+#     --position-source-types tools/work/26.3/decompiled/client/net/minecraft/world/level/gameevent/PositionSourceType.java \
+#     [--entity-classify <entity-classify.json> | --entity-classify-fallback <older entities.json>] \
+#     --out data/26.3
 #
 # Inputs (under --work): reports/ (vanilla --reports), jar-data/tags/{block,item}/,
 # jar-data/enchantment/, lang/en_us.json, and decompiled/. --carry is the previous version's slim assets
 # (runtime values carried forward by NAME); --deltas hand-curates blocks/entities new in
-# this version. Output is written in json_writer.cr's canonical one-record-per-line form.
+# this version. --entity-classify (this version's type/category) overrides carried values;
+# --entity-classify-fallback (an older version's) only fills fields missing after deltas, classify
+# and carry. Output is written in json_writer.cr's canonical one-record-per-line form.
 # The material synthesis and tool-speed logic replicate PrismarineJS's
 # minecraft-data-generator (see README for algorithm + provenance).
 require "json"
@@ -49,23 +52,25 @@ def verify_registry_entries(entries : Array(JV), registries : JSON::Any, registr
   end
 end
 
-work = carry = deltas_path = out_dir = classify_path = particle_types_path = position_source_types_path = nil
+work = carry = deltas_path = out_dir = classify_path = classify_fallback_path = particle_types_path = position_source_types_path = nil
 i = 0
 while i < ARGV.size
   case ARGV[i]
-  when "--work"                  then work = ARGV[i + 1]; i += 2
-  when "--carry"                 then carry = ARGV[i + 1]; i += 2
-  when "--deltas"                then deltas_path = ARGV[i + 1]; i += 2
-  when "--entity-classify"       then classify_path = ARGV[i + 1]; i += 2
-  when "--particle-types"        then particle_types_path = ARGV[i + 1]; i += 2
-  when "--position-source-types" then position_source_types_path = ARGV[i + 1]; i += 2
-  when "--out"                   then out_dir = ARGV[i + 1]; i += 2
+  when "--work"                     then work = ARGV[i + 1]; i += 2
+  when "--carry"                    then carry = ARGV[i + 1]; i += 2
+  when "--deltas"                   then deltas_path = ARGV[i + 1]; i += 2
+  when "--entity-classify"          then classify_path = ARGV[i + 1]; i += 2
+  when "--entity-classify-fallback" then classify_fallback_path = ARGV[i + 1]; i += 2
+  when "--particle-types"           then particle_types_path = ARGV[i + 1]; i += 2
+  when "--position-source-types"    then position_source_types_path = ARGV[i + 1]; i += 2
+  when "--out"                      then out_dir = ARGV[i + 1]; i += 2
   else
     STDERR.puts "unknown argument: #{ARGV[i]}"
     exit 1
   end
 end
 
+abort "--entity-classify and --entity-classify-fallback are mutually exclusive" if classify_path && classify_fallback_path
 abort "missing --work" unless work
 abort "missing --carry" unless carry
 abort "missing --deltas" unless deltas_path
@@ -97,6 +102,10 @@ classify = {} of String => JSON::Any
 if classify_path
   load_json(classify_path).as_a.each { |e| classify[e["name"].as_s] = e }
 end
+classify_fallback = {} of String => JSON::Any
+if classify_fallback_path
+  load_json(classify_fallback_path).as_a.each { |e| classify_fallback[e["name"].as_s] = e }
+end
 
 Dir.mkdir_p(out_dir)
 puts "Writing slim data files to #{out_dir}"
@@ -110,7 +119,7 @@ write_file(out_dir, "blocks.json", blocks_jv)
 write_file(out_dir, "materials.json", build_materials(tool, item_ids))
 write_file(out_dir, "enchantments.json", build_enchantments(ench_dir))
 write_file(out_dir, "blockCollisionShapes.json", build_collision_shapes(blocks, carry_shapes, deltas))
-write_file(out_dir, "entities.json", build_entities(registries, carry_entity_by_name, deltas, classify))
+write_file(out_dir, "entities.json", build_entities(registries, carry_entity_by_name, deltas, classify, classify_fallback))
 write_file(out_dir, "language.json", load_json("#{work}/lang/en_us.json"))
 particles = build_particles(particle_types_path)
 position_sources = build_position_sources(position_source_types_path)
