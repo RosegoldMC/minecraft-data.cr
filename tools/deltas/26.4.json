@@ -1,5 +1,5 @@
 {
-  "_comment": "Runtime values extracted from the official 26.4-pre-3 server jar (SHA-1 c19f7697bf750d90313bac9abf9cfd3a7f2bf4b1), checked against vanilla reports/registries.json and reports/blocks.json. Collision shapes use EmptyBlockGetter at BlockPos.ZERO with CollisionContext.empty(); entries override new or differing carried values, including pre-existing carry inaccuracies.",
+  "_comment": "Runtime values extracted from the official 26.4-pre-3 server jar (SHA-1 c19f7697bf750d90313bac9abf9cfd3a7f2bf4b1) and rechecked against the 26.4 server jar (SHA-1 61082a6d523bb729ae1e775a0c3c74bdee576c27): the only server classes that differ are DetectedVersion, SharedConstants, ShootProjectileDispenseBehavior, ChunkMap, BlockableEventLoop, BlockSoundSets and StrawBedBlock (destroy sound and behavior; shapes unchanged), and 26.4 reports/registries.json and reports/blocks.json match. Collision shapes use EmptyBlockGetter at BlockPos.ZERO with CollisionContext.empty(); entries override new or differing carried values, including pre-existing carry inaccuracies.",
   "blocks": {
     "snow_bricks": {
       "hardness": 0.6,

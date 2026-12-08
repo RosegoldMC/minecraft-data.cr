@@ -88,12 +88,12 @@ describe "runtime data deltas" do
     entity["height"].as_f.should eq(0.6)
   end
 
-  it "reproduces the prerelease entities with the default carry and classification inputs" do
+  it "reproduces 26.4 entities from 26.3 carry data and 26.2 classifications" do
     root = File.join(__DIR__, "..")
     carry = load_json(File.join(root, "data/26.3/entities.json")).as_a.to_h { |e| {e["name"].as_s, e} }
     classify = load_json(File.join(root, "data/26.2/entities.json")).as_a.to_h { |e| {e["name"].as_s, e} }
-    delta = load_json(File.join(root, "tools/deltas/26.4-pre-3.json"))
-    expected = load_json(File.join(root, "data/26.4-pre-3/entities.json"))
+    delta = load_json(File.join(root, "tools/deltas/26.4.json"))
+    expected = load_json(File.join(root, "data/26.4/entities.json"))
     entries = expected.as_a.to_h { |e| {"minecraft:#{e["name"].as_s}", {"protocol_id" => e["id"].as_i}} }
     registry = JSON.parse({"minecraft:entity_type" => {"entries" => entries}}.to_json)
 

@@ -1,38 +1,36 @@
 # Generator entrypoint. Run from tools/: `just all 26.3`
-# extract needs Java matching the MC version (26.3 -> Java 25), curl, git, jq, unzip.
+# extract needs Java matching the MC version (26.3 -> Java 25), curl, git, jq, unzip, sha1sum or shasum.
 
 default:
     @just --list
 
-# Download jars, run vanilla --reports, pull tags/enchantments/lang into work/
+# Download jars, run vanilla --reports, pull tags/enchantments/lang into work/<version>/
 extract version:
-    scripts/extract.sh {{ version }} work/
+    scripts/extract.sh "{{ version }}" "work/{{ version }}/"
 
-# work/ + previous version's data (carry) + deltas -> data/<version>/
+# work/<version>/ + previous version's data (carry) + deltas -> data/<version>/
 transform version:
     #!/usr/bin/env bash
     set -euo pipefail
     cd "{{ justfile_directory() }}"
-    classify_args=()
-    case "{{ version }}" in
-      26.4-pre-3)
-        carry=26.3
-        classify_args=(--entity-classify ../data/26.2/entities.json)
-        ;;
-      *)
-        carry=$(ls ../data | sort -V | awk -v v="{{ version }}" '$0 == v {exit} {prev = $0} END {print prev}')
-        [ -f work/entity-classify.json ] && classify_args=(--entity-classify work/entity-classify.json)
-        ;;
-    esac
+    older=$( { ls ../data; echo "{{ version }}"; } | sed 's/-/~/' | sort -uV | sed 's/~/-/' | awk -v v="{{ version }}" '$0 == v {exit} {print}')
+    carry=$(tail -n 1 <<<"$older")
     [ -n "$carry" ] || { echo "no previous version in data/ to --carry from"; exit 1; }
-    echo ">> carry: data/$carry"
+    work="work/{{ version }}"
+    classify="$work/entity-classify.json"
+    if [ ! -f "$classify" ]; then
+      classify=$(for v in $older; do
+        if jq -e 'all(has("type") and has("category"))' "../data/$v/entities.json" >/dev/null; then echo "../data/$v/entities.json"; fi
+      done | tail -n 1)
+    fi
+    echo ">> carry: data/$carry, entity classification: ${classify:-none}"
     crystal run scripts/transform.cr -- \
-      --work work/ \
+      --work "$work/" \
       --carry "../data/$carry" \
       --deltas "deltas/{{ version }}.json" \
-      --particle-types "work/decompiled/client/net/minecraft/core/particles/ParticleTypes.java" \
-      --position-source-types "work/decompiled/client/net/minecraft/world/level/gameevent/PositionSourceType.java" \
-      "${classify_args[@]}" \
+      --particle-types "$work/decompiled/client/net/minecraft/core/particles/ParticleTypes.java" \
+      --position-source-types "$work/decompiled/client/net/minecraft/world/level/gameevent/PositionSourceType.java" \
+      ${classify:+--entity-classify "$classify"} \
       --out "../data/{{ version }}"
 
 # Parse data/<version>/ through the shard's real models + derivations
