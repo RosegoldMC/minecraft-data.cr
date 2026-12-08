@@ -88,6 +88,21 @@ describe "runtime data deltas" do
     entity["height"].as_f.should eq(0.6)
   end
 
+  it "prefers current classifications over carry and only fills missing fields from fallback" do
+    registry = JSON.parse(%({"minecraft:entity_type":{"entries":{"minecraft:sample":{"protocol_id":0}}}}))
+    carry = {"sample" => JSON.parse(%({"width":0.5,"height":0.6,"type":"animal"}))}
+    fallback = {"sample" => JSON.parse(%({"type":"ambient","category":"Passive mobs"}))}
+    delta = JSON.parse("{}")
+    entity = JSON.parse(build_entities(registry, carry, delta, {} of String => JSON::Any, fallback).first.to_json)
+    entity["type"].as_s.should eq("animal")
+    entity["category"].as_s.should eq("Passive mobs")
+
+    classify = {"sample" => JSON.parse(%({"type":"mob"}))}
+    entity = JSON.parse(build_entities(registry, carry, delta, classify, fallback).first.to_json)
+    entity["type"].as_s.should eq("mob")
+    entity["category"].as_s.should eq("Passive mobs")
+  end
+
   it "reproduces 26.4 entities from 26.3 carry data and 26.2 classifications" do
     root = File.join(__DIR__, "..")
     carry = load_json(File.join(root, "data/26.3/entities.json")).as_a.to_h { |e| {e["name"].as_s, e} }

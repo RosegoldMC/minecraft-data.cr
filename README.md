@@ -141,10 +141,13 @@ has its own cached jars. When calling `extract.sh <version> <work_dir>` directly
 a separate directory per version. It reuses cached jars and stops if their SHA-1s don't match.
 
 The carry version is the one just before the target in `data/`, with a prerelease
-ordered before its release (`26.4-pre-3` < `26.4` < `26.5`). Entity `type` and
-`category` come from `tools/work/<version>/entity-classify.json` when it exists. Otherwise they come
-from the newest earlier `entities.json` in which every entity has both, because some
-versions (26.1, 26.3) ship without them.
+ordered before its release and a snapshot before its prereleases
+(`26.5-snapshot-1` < `26.5-pre-1` < `26.5-rc-1` < `26.5`). Entity `type` and
+`category` come from `tools/work/<version>/entity-classify.json` when it exists
+(`--entity-classify`); it beats carried values. Otherwise the newest earlier `entities.json` in
+which every entity has both is passed as `--entity-classify-fallback`, because some versions
+(26.1, 26.3) ship without them. A fallback only fills fields still missing, so carried values
+win over it. Delta values always win.
 
 `deltas/<version>.json` fields:
 
@@ -159,8 +162,8 @@ versions (26.1, 26.3) ship without them.
 - `entities.<name>` — overrides for `width`, `height`, `type` or `category`;
   new entities need both dimensions. Dimensions come from the delta or carry data.
   For `type` and `category`, each field comes from the delta, `--entity-classify`,
-  or carry data, in that order. A delta can override one field without clearing
-  the other.
+  carry data, or `--entity-classify-fallback`, in that order. A delta can override
+  one field without clearing the other.
 
 ### Fabric route (preferred when upstream mappings exist)
 

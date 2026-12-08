@@ -13,24 +13,37 @@ transform version:
     #!/usr/bin/env bash
     set -euo pipefail
     cd "{{ justfile_directory() }}"
-    older=$( { ls ../data; echo "{{ version }}"; } | sed 's/-/~/' | sort -uV | sed 's/~/-/' | awk -v v="{{ version }}" '$0 == v {exit} {print}')
+    # Oldest to newest; for one base version: snapshot < pre < rc < final.
+    older=$( { ls ../data; echo "{{ version }}"; } | sort -u | awk '{
+        v = $0; base = v; rank = 9; n = 0
+        if (match(v, /-snapshot-?[0-9]+$/)) rank = 1
+        else if (match(v, /-pre-?[0-9]+$/)) rank = 2
+        else if (match(v, /-rc-?[0-9]+$/)) rank = 3
+        if (rank != 9) {
+          base = substr(v, 1, RSTART - 1)
+          match(v, /[0-9]+$/); n = substr(v, RSTART) + 0
+        }
+        printf "%s\t%d\t%d\t%s\n", base, rank, n, v
+      }' | sort -t "$(printf '\t')" -k1,1V -k2,2n -k3,3n | cut -f4 | awk -v v="{{ version }}" '($0 "") == (v "") {exit} {print}')
     carry=$(tail -n 1 <<<"$older")
     [ -n "$carry" ] || { echo "no previous version in data/ to --carry from"; exit 1; }
     work="work/{{ version }}"
+    classify_flag=--entity-classify
     classify="$work/entity-classify.json"
     if [ ! -f "$classify" ]; then
+      classify_flag=--entity-classify-fallback
       classify=$(for v in $older; do
         if jq -e 'all(has("type") and has("category"))' "../data/$v/entities.json" >/dev/null; then echo "../data/$v/entities.json"; fi
       done | tail -n 1)
     fi
-    echo ">> carry: data/$carry, entity classification: ${classify:-none}"
+    echo ">> carry: data/$carry, entity classification: ${classify:-none}${classify:+ (${classify_flag#--})}"
     crystal run scripts/transform.cr -- \
       --work "$work/" \
       --carry "../data/$carry" \
       --deltas "deltas/{{ version }}.json" \
       --particle-types "$work/decompiled/client/net/minecraft/core/particles/ParticleTypes.java" \
       --position-source-types "$work/decompiled/client/net/minecraft/world/level/gameevent/PositionSourceType.java" \
-      ${classify:+--entity-classify "$classify"} \
+      ${classify:+"$classify_flag" "$classify"} \
       --out "../data/{{ version }}"
 
 # Parse data/<version>/ through the shard's real models + derivations
