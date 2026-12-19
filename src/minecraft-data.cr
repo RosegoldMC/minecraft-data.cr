@@ -3,12 +3,12 @@ require "./minecraft-data/models"
 require "./minecraft-data/data"
 
 class Minecraft::Data
-  VERSION = "0.3.0"
+  VERSION = "0.3.1"
 
   DATA_ROOT = "#{__DIR__}/../data/"
 
   # Game versions shipped in data/, in release order.
-  SHIPPED_VERSIONS = ["1.21.8", "1.21.9", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
+  SHIPPED_VERSIONS = ["1.21.8", "1.21.9", "1.21.11", "26.1", "26.2", "26.3", "26.4", "26.4.1"]
 
   # Compile-time embed of one data file. `path` must be a string literal
   # (or a macro-time string expression), e.g.

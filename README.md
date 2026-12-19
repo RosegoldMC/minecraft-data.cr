@@ -15,28 +15,28 @@ with a slim, self-generated schema.
 dependencies:
   minecraft-data:
     github: rosegoldmc/minecraft-data.cr
-    version: ~> 0.3.0
+    version: ~> 0.3.1
 ```
 
 ```crystal
 require "minecraft-data"
 
 # Embed one version's data at compile time and parse + derive it:
-data = Minecraft::Data.load("26.4")
+data = Minecraft::Data.load("26.4.1")
 data.blocks                       # Array(Minecraft::Data::Block)
 data.block_state_names[8]         # "grass_block[snowy=false]"
 data.block_state_collision_shapes # per state: Array of {min_x,min_y,min_z,max_x,max_y,max_z}
 data.air_states                   # Set(UInt16)
 
 # Or embed individual files separately:
-Array(Minecraft::Data::EntityMetadata).from_json(Minecraft::Data.read_asset("26.4/entities.json"))
-Hash(String, String).from_json(Minecraft::Data.read_asset("26.4/language.json"))
-Minecraft::Data::BlockOutlines.from_json(Minecraft::Data.read_asset("26.4/blockOutlines.json"))
+Array(Minecraft::Data::EntityMetadata).from_json(Minecraft::Data.read_asset("26.4.1/entities.json"))
+Hash(String, String).from_json(Minecraft::Data.read_asset("26.4.1/language.json"))
+Minecraft::Data::BlockOutlines.from_json(Minecraft::Data.read_asset("26.4.1/blockOutlines.json"))
 ```
 
 Both macros take string literals (or macro-time string expressions), so only the
 versions you reference are embedded into your binary. Shipped versions:
-`Minecraft::Data::SHIPPED_VERSIONS` = 1.21.8, 1.21.9, 1.21.11, 26.1, 26.2, 26.3, 26.4.
+`Minecraft::Data::SHIPPED_VERSIONS` = 1.21.8, 1.21.9, 1.21.11, 26.1, 26.2, 26.3, 26.4, 26.4.1.
 
 ## Data schema
 

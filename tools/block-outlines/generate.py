@@ -21,6 +21,7 @@ SOURCES = {
     "26.2": ("823e2250d24b3ddac457a60c92a6a941943fcd6a", None),
     "26.3": ("33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c", None),
     "26.4": ("61082a6d523bb729ae1e775a0c3c74bdee576c27", None),
+    "26.4.1": ("20079a472e74225dc17f924ae69eb7710b372f58", None),
 }
 SCRIPT = Path(__file__).resolve().parent
 DATA = SCRIPT.parent.parent / "data"

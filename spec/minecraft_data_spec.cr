@@ -1,7 +1,7 @@
 require "spec"
 require "../src/minecraft-data"
 
-LATEST              = Minecraft::Data.load("26.4")
+LATEST              = Minecraft::Data.load("26.4.1")
 PARTICLE_REGISTRIES = {
   "1.21.8"  => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.8/particles.json")),
   "1.21.9"  => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("1.21.9/particles.json")),
@@ -10,6 +10,7 @@ PARTICLE_REGISTRIES = {
   "26.2"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.2/particles.json")),
   "26.3"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.3/particles.json")),
   "26.4"    => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.4/particles.json")),
+  "26.4.1"  => Minecraft::Data::ParticleRegistry.from_json(Minecraft::Data.read_asset("26.4.1/particles.json")),
 }
 
 describe Minecraft::Data do
@@ -60,7 +61,7 @@ describe Minecraft::Data do
     LATEST.block_state_names[slab.min_state_id].should eq("oak_slab[type=top, waterlogged=true]")
   end
 
-  it "names 26.4's chest states in vanilla ID order" do
+  it "names the latest chest states in vanilla ID order" do
     LATEST.block_state_names[5543].should eq("chest[facing=north, type=single, waterlogged=true]")
     LATEST.block_state_names[5549].should eq("chest[facing=south, type=single, waterlogged=true]")
   end
