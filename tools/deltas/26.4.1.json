@@ -1,0 +1,7 @@
+{
+  "_comment": "No runtime deltas. Checked against the official 26.4.1 server jar (SHA-1 20079a472e74225dc17f924ae69eb7710b372f58): the only server classes that differ from 26.4 are DetectedVersion, SharedConstants, DataFixers (plus the new ClearLevelChunkHeightmapsFix), LevelChunk heightmap initialization, Identifier, ModListPayload, PropertyMap, ClientDebugInfo, ServerboundSetGameRulePacket and ServerGamePacketListenerImpl; no block, item, entity or shape classes changed, and 26.4.1 reports, tags, enchantments and language match 26.4.",
+  "blocks": {},
+  "collisionArchetype": {},
+  "collisionShapes": {},
+  "entities": {}
+}
